@@ -45,12 +45,13 @@ jobs:
       - name: Patch hbb_common branding & server
         shell: python
         run: |
+          import re
           from pathlib import Path
           cfg = Path("libs/hbb_common/src/config.rs")
           text = cfg.read_text(encoding="utf-8")
           text = text.replace(
               'RwLock::new("RustDesk".to_owned())',
-              'RwLock::new("Techxiaomi - Suporte Remoto".to_owned())',
+              'RwLock::new("Techxiaomi - Suporte Lite".to_owned())',
               1,
           )
           text = text.replace(
@@ -62,6 +63,12 @@ jobs:
               'pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";',
               'pub const RS_PUB_KEY: &str = "Yo5fCVGKUIftfv2Q0T6mzvSZ27GsviyMoH0drnwDfN0=";',
               1,
+          )
+          text = re.sub(
+              r'pub fn is_incoming_only\(\)\s*->\s*bool\s*\{[^}]+\}',
+              'pub fn is_incoming_only() -> bool { true }',
+              text,
+              count=1,
           )
           cfg.write_text(text, encoding="utf-8")
 
@@ -158,11 +165,11 @@ jobs:
           python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
           popd
           mkdir -p ./SignOutput
-          mv ./target/release/rustdesk-portable-packer.exe "./SignOutput/Techxiaomi - Suporte Remoto.exe"
+          mv ./target/release/rustdesk-portable-packer.exe "./SignOutput/Techxiaomi - Suporte Lite.exe"
 
       - name: Upload portable executable
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: techxiaomi-suporte-portable
-          path: "./SignOutput/Techxiaomi - Suporte Remoto.exe"
+          name: techxiaomi-suporte-lite-portable
+          path: "./SignOutput/Techxiaomi - Suporte Lite.exe"
           if-no-files-found: error

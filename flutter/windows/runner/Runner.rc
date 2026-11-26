@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "TechXiaomi" "\0"
-            VALUE "FileDescription", "Techxiaomi - Suporte Remoto" "\0"
+            VALUE "FileDescription", "Techxiaomi - Suporte Lite" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "techxiaomi_suporte_remoto" "\0"
+            VALUE "InternalName", "techxiaomi_suporte_lite" "\0"
             VALUE "LegalCopyright", "Copyright © 2026 TechXiaomi. All rights reserved." "\0"
-            VALUE "OriginalFilename", "Techxiaomi - Suporte Remoto.exe" "\0"
-            VALUE "ProductName", "Techxiaomi - Suporte Remoto" "\0"
+            VALUE "OriginalFilename", "Techxiaomi - Suporte Lite.exe" "\0"
+            VALUE "ProductName", "Techxiaomi - Suporte Lite" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

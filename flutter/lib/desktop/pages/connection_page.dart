@@ -166,6 +166,70 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
                         child: startServiceWidget(),
                         alignment: Alignment.centerLeft)
                     .marginOnly(top: 2.0, left: 22.0),
+                Row(
+                  children: [
+                    const SizedBox(width: 14),
+                    InkWell(
+                      onTap: () => launchUrlString('https://t.me/techxiaomibr'),
+                      borderRadius: BorderRadius.circular(4),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF0088CC),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: const Text(
+                          'Telegram',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    InkWell(
+                      onTap: () =>
+                          launchUrlString('https://wa.me/5515981127922'),
+                      borderRadius: BorderRadius.circular(4),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF25D366),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: const Text(
+                          'WhatsApp',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    if (isWindows &&
+                        !bind.isDisableInstallation() &&
+                        !bind.mainIsInstalled())
+                      InkWell(
+                        onTap: () async {
+                          await rustDeskWinManager.closeAllSubWindows();
+                          bind.mainGotoInstall();
+                        },
+                        child: Text(
+                          translate('Install'),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ),
+                      ),
+                  ],
+                ).marginOnly(top: 6, bottom: 4),
               ],
             )
           : basicWidget()),
