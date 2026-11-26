@@ -45,6 +45,7 @@ jobs:
       - name: Patch hbb_common branding & server
         shell: python
         run: |
+          import re
           from pathlib import Path
           cfg = Path("libs/hbb_common/src/config.rs")
           text = cfg.read_text(encoding="utf-8")
@@ -62,6 +63,12 @@ jobs:
               'pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";',
               'pub const RS_PUB_KEY: &str = "Yo5fCVGKUIftfv2Q0T6mzvSZ27GsviyMoH0drnwDfN0=";',
               1,
+          )
+          text = re.sub(
+              r'pub fn is_disable_account\(\)\s*->\s*bool\s*\{[^}]+\}',
+              'pub fn is_disable_account() -> bool { true }',
+              text,
+              count=1,
           )
           cfg.write_text(text, encoding="utf-8")
 

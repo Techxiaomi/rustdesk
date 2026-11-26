@@ -651,12 +651,13 @@ class _DesktopTabState extends State<DesktopTab>
                           offstage: !showLogo,
                           child: loadIcon(16),
                         ),
-                        Offstage(
-                            offstage: !showTitle,
-                            child: const Text(
-                              "RustDesk",
-                              style: TextStyle(fontSize: 13),
-                            ).marginOnly(left: 2))
+                        const Padding(
+                            padding: EdgeInsets.only(left: 6),
+                            child: Text(
+                              "Techxiaomi - Suporte Remoto",
+                              style: TextStyle(
+                                  fontSize: 12.5, fontWeight: FontWeight.w500),
+                            ))
                       ]).marginOnly(
                         left: 5,
                         right: 10,

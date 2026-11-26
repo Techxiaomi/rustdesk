@@ -125,6 +125,22 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
                   ),
                 ),
               ),
+              const SizedBox(width: 10),
+              if (isWindows &&
+                  !bind.isDisableInstallation() &&
+                  !bind.mainIsInstalled())
+                InkWell(
+                  onTap: () {
+                    bind.mainGotoInstall();
+                  },
+                  child: Text(
+                    translate('Install'),
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                ),
               const SizedBox(width: 12),
             ],
           ),
