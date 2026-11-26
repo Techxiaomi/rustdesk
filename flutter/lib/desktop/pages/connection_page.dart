@@ -216,8 +216,7 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
                         !bind.isDisableInstallation() &&
                         !bind.mainIsInstalled())
                       InkWell(
-                        onTap: () async {
-                          await rustDeskWinManager.closeAllSubWindows();
+                        onTap: () {
                           bind.mainGotoInstall();
                         },
                         child: Text(
