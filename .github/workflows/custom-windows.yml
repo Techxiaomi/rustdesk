@@ -70,6 +70,12 @@ jobs:
               text,
               count=1,
           )
+          text = re.sub(
+              r'pub fn is_disable_account\(\)\s*->\s*bool\s*\{[^}]+\}',
+              'pub fn is_disable_account() -> bool { true }',
+              text,
+              count=1,
+          )
           cfg.write_text(text, encoding="utf-8")
 
       - name: Restore bridge files

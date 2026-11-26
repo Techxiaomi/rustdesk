@@ -168,13 +168,15 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
                     .marginOnly(top: 2.0, left: 22.0),
                 Row(
                   children: [
-                    const SizedBox(width: 14),
+                    const SizedBox(width: 12),
+                    const Text('Suporte:', style: TextStyle(fontSize: 11)),
+                    const SizedBox(width: 6),
                     InkWell(
                       onTap: () => launchUrlString('https://t.me/techxiaomibr'),
                       borderRadius: BorderRadius.circular(4),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
+                            horizontal: 7, vertical: 3),
                         decoration: BoxDecoration(
                           color: const Color(0xFF0088CC),
                           borderRadius: BorderRadius.circular(4),
@@ -189,14 +191,14 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 5),
                     InkWell(
                       onTap: () =>
                           launchUrlString('https://wa.me/5515981127922'),
                       borderRadius: BorderRadius.circular(4),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
+                            horizontal: 7, vertical: 3),
                         decoration: BoxDecoration(
                           color: const Color(0xFF25D366),
                           borderRadius: BorderRadius.circular(4),
