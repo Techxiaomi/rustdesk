@@ -50,7 +50,7 @@ jobs:
           text = cfg.read_text(encoding="utf-8")
           text = text.replace(
               'RwLock::new("RustDesk".to_owned())',
-              'RwLock::new("Techxiaomi Suporte".to_owned())',
+              'RwLock::new("Techxiaomi - Suporte Remoto".to_owned())',
               1,
           )
           text = text.replace(
@@ -158,11 +158,11 @@ jobs:
           python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
           popd
           mkdir -p ./SignOutput
-          mv ./target/release/rustdesk-portable-packer.exe "./SignOutput/Techxiaomi-Suporte-portable.exe"
+          mv ./target/release/rustdesk-portable-packer.exe "./SignOutput/Techxiaomi - Suporte Remoto.exe"
 
       - name: Upload portable executable
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: techxiaomi-suporte-portable
-          path: ./SignOutput/Techxiaomi-Suporte-portable.exe
+          path: "./SignOutput/Techxiaomi - Suporte Remoto.exe"
           if-no-files-found: error
