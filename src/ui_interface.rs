@@ -1363,7 +1363,16 @@ pub fn set_user_default_option(key: String, value: String) {
 #[cfg(feature = "flutter")]
 pub fn get_user_default_option(key: String) -> String {
     use hbb_common::config::UserDefaultConfig;
-    UserDefaultConfig::load().get(&key)
+    let val = UserDefaultConfig::load().get(&key);
+    if val.is_empty() {
+        match key.as_str() {
+            "view_style" => return "adaptive".to_owned(),
+            "image_quality" => return "low".to_owned(),
+            "show_monitors_toolbar" => return "Y".to_owned(),
+            _ => {}
+        }
+    }
+    val
 }
 
 pub fn get_fingerprint() -> String {

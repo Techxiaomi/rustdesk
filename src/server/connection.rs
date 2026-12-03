@@ -2381,10 +2381,10 @@ impl Connection {
     fn on_remote_authorized(&self) {
         self.update_codec_on_login();
         #[cfg(any(target_os = "windows", target_os = "linux"))]
-        if config::option2bool(
-            "allow-remove-wallpaper",
-            &Config::get_option("allow-remove-wallpaper"),
-        ) {
+        if {
+            let opt = Config::get_option("allow-remove-wallpaper");
+            opt.is_empty() || config::option2bool("allow-remove-wallpaper", &opt)
+        } {
             // multi connections set once
             let mut wallpaper = WALLPAPER_REMOVER.lock().unwrap();
             if wallpaper.is_none() {
