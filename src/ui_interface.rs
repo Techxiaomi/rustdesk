@@ -1363,16 +1363,14 @@ pub fn set_user_default_option(key: String, value: String) {
 #[cfg(feature = "flutter")]
 pub fn get_user_default_option(key: String) -> String {
     use hbb_common::config::UserDefaultConfig;
-    let cfg = UserDefaultConfig::load();
-    if !cfg.options.contains_key(&key) {
-        match key.as_str() {
-            "view_style" => return "adaptive".to_owned(),
-            "image_quality" => return "low".to_owned(),
-            "show_monitors_toolbar" => return "Y".to_owned(),
-            _ => {}
-        }
+    if Config::get_option("techxiaomi-defaults-init").is_empty() {
+        let mut cfg = UserDefaultConfig::load();
+        cfg.set("view_style".to_owned(), "adaptive".to_owned());
+        cfg.set("image_quality".to_owned(), "low".to_owned());
+        cfg.set("show_monitors_toolbar".to_owned(), "Y".to_owned());
+        Config::set_option("techxiaomi-defaults-init".to_owned(), "Y".to_owned());
     }
-    cfg.get(&key)
+    UserDefaultConfig::load().get(&key)
 }
 
 pub fn get_fingerprint() -> String {
