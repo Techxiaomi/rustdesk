@@ -101,7 +101,7 @@ jobs:
                   p.write_text(t.replace("RustDesk", "Techxiaomi - Suporte"), encoding="utf-8")
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@478a2cb15c25bd6fa33262e7e46be8148836924a # v2
+        uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: "stable"
